@@ -9,9 +9,35 @@
 Thumbs.db
 .DS_Store
 
-# Video & raw image files
+# Video, audio, archive & raw camera files (keep local, don't push to GitHub Pages)
 *.mp4
 *.tif
+*.cr3
+*.CR3
+*.zip
+*.wav
+*.crdownload
+
+# Unreferenced raw video-production folders (keep local, not linked in HTML reports)
+april 23/Video/
+2026/05/26/Smart Savings Sarah Video/
+2026/05/27/Robert The Savvy DIYer Video/
+2026/05/28/The Comfortable Neighbor Chuck Video (1)-20260528T154042Z-3-001/
+2026/05/29/Julia the creative/
+2026/06/01/The No-Brainer Lazy Renovator Video with Brain-20260601T180636Z-3-001/
+2026/06/02/under 2 dollar video/
+2026/06/03/steel building/
+2026/06/08/shopper sarah/
+2026/06/09/brian secret inventory/
+2026/06/10/new fb ad video/
+2026/06/12/chuck/
+2026/06/16/new video/
+2026/06/19/video/
+2026/06/23/barked up/
+2026/06/24/video/
+2026/06/26/no brainer/
+2026/07/01/video files/
+2026/07/07/video/
 
 # Office temporary lock files
 ~$*
