@@ -1,0 +1,29 @@
+Prepare my daily ReallyCheapFloors.com HTML report for [DATE, e.g., yesterday].
+
+Step 1 — Collect data (do NOT edit the HTML yet):
+1. Query the local Antigravity ConversationService (ListConversations) and read the relevant `transcript.jsonl` files for any ReallyCheapFloors-related conversations with steps on [DATE] (ET), plus any early-morning next-day runs that close out [DATE]'s inventory export, Meta Instant Form leads, or scheduled social posts. Ignore other clients (e.g., Barked Up Forestry, First Choice Junk, WBCH).
+2. Check Git commits and modified files under `D:\Documents\Client Projects\01-rcf` for [DATE] (excluding `.git`, `node_modules`, `__pycache__`, `.venv`).
+3. List all files already inside `D:\Documents\Client Projects\01-rcf\Code\Reports\rcf-reports\YYYY\MM\DD\`.
+4. Read the previous day's HTML report for structure/CSS conventions.
+
+Step 2 — Present a clean draft & ask clarifying questions:
+- Map completed, verified actions to the report's sections:
+  1. New Blog Post Published
+  2. Social Media Promotion
+  3. YouTube Shorts
+  4. Developer Tasks
+  5. Facebook Ads (include aggregate Meta lead counts ONLY — never customer names, phones, or emails)
+  6. Google Ads
+  7. Shop Page Update
+  8. Website Updates & Maintenance
+  9. Paden's Posts (keep Google Doc iframe unless told otherwise)
+  (Note if any SEO work warrants a section using `.badge.seo`.)
+- Keep completed items as concise, client-ready bullet points with exact verified counts. Do NOT require screenshots for every section — only note images already present in the folder (like the inventory PNG) and whether `key events.png` is missing.
+- Flag any internal/non-client tasks so I can confirm whether to exclude them.
+- Ask me only the short, specific questions needed to fill gaps (manual work done outside Antigravity, whether to include `key events.png`, and how to handle empty sections).
+
+Step 3 — Wait for my reply, then update `YYYY\MM\DD\[month]-[day]-report.html`:
+- Update `<title>` and `<h1>` to the correct date.
+- Populate the top `.summary` "Deliverables completed today" bullet list.
+- Remove any leftover/broken image tags copied from the prior day.
+- For any large image kept, place a centered `<a href="..." target="_blank" class="btn-large">Click to View Full Image</a>` button directly above it.
