@@ -1,0 +1,763 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Report — December 22, 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 32px;
+        }
+
+        .meta span {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .summary {
+            background: #fff;
+            border-left: 4px solid #b5451b;
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 36px;
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 36px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e0ddd6;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 20px 0 8px;
+        }
+
+        p,
+        li {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .badge {
+            display: inline-block;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .badge.blog {
+            background: #b5451b;
+        }
+
+        .badge.video {
+            background: #6a1b9a;
+        }
+
+        .badge.social {
+            background: #2e7d32;
+        }
+
+        .badge.design {
+            background: #00838f;
+        }
+
+        .badge.shorts {
+            background: #ff0000;
+        }
+
+        .badge.maint {
+            background: #1565c0;
+        }
+
+        .badge.ads {
+            background: #1877f2;
+        }
+
+        .badge.youtube {
+            background: #ff0000;
+        }
+
+        .badge.google-ads {
+            background: #4285f4;
+        }
+
+        .badge.seo {
+            background: #e37400;
+        }
+
+        .badge.analytics {
+            background: #c2185b;
+        }
+
+        .badge.dev {
+            background: #6a1b9a;
+        }
+
+        .badge.inventory {
+            background: #37474f;
+        }
+
+        img.report-img {
+            width: 100%;
+            border-radius: 6px;
+            margin: 12px 0;
+            display: block;
+        }
+
+        a {
+            color: #b5451b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 16px 0 4px;
+        }
+
+        .platform-chip {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .platform-chip .check {
+            color: #2e7d32;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .img-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .img-caption {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0ddd6;
+            margin: 32px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-value.highlight {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-value.down {
+            color: #c62828;
+        }
+
+        .stat-card .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .stat-card .stat-delta {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .stat-card .stat-delta.up {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-delta.down {
+            color: #c62828;
+        }
+
+        .stat-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .callout {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #e65100;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .callout.approved {
+            background: #e8f5e9;
+            border-color: #a5d6a7;
+            color: #1b5e20;
+        }
+
+        .view-full-btn {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6B665F;
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 4px;
+            padding: 5px 12px;
+            margin-top: 6px;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .view-full-btn:hover {
+            background: #2c2c2c;
+            color: #fff;
+            border-color: #2c2c2c;
+            text-decoration: none;
+        }
+
+        .btn-large {
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: #b5451b;
+            border-radius: 6px;
+            padding: 14px 28px;
+            margin: 16px 0 4px;
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .btn-large:hover {
+            background: #93360f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .img-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row-3 img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        @media (max-width: 640px) {
+            .img-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .empty-note {
+            color: #888;
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .card-list {
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .ke-chart {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 18px 20px 14px;
+            margin-top: 18px;
+        }
+
+        .ke-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .ke-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .ke-subtitle {
+            font-size: 12px;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .ke-total {
+            text-align: right;
+        }
+
+        .ke-total-num {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.1;
+        }
+
+        .ke-total-delta {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-top: 2px;
+        }
+
+        .ke-total-delta.down {
+            color: #c62828;
+        }
+
+        .ke-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .ke-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ke-swatch {
+            width: 12px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .ke-swatch.curr {
+            background: #4285f4;
+        }
+
+        .ke-swatch.prev {
+            background: #c9c6be;
+        }
+
+        .ke-row {
+            margin-bottom: 14px;
+        }
+
+        .ke-row:last-of-type {
+            margin-bottom: 6px;
+        }
+
+        .ke-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .ke-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c2c2c;
+            word-break: break-word;
+        }
+
+        .ke-values {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .ke-count {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .ke-prev {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .ke-delta {
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 96px;
+            text-align: right;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .ke-delta.up {
+            color: #1b5e20;
+            background: #e8f5e9;
+        }
+
+        .ke-delta.down {
+            color: #b71c1c;
+            background: #ffebee;
+        }
+
+        .ke-delta.new {
+            color: #1565c0;
+            background: #e3f2fd;
+        }
+
+        .ke-delta.flat {
+            color: #555;
+            background: #eceae4;
+        }
+
+        .ke-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .ke-track {
+            width: 100%;
+            height: 10px;
+            background: #eceae4;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ke-track.prev-track {
+            height: 6px;
+            background: transparent;
+        }
+
+        .ke-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .ke-fill.curr {
+            background: #4285f4;
+        }
+
+        .ke-fill.prev {
+            background: #c9c6be;
+        }
+
+        .ke-footnote {
+            font-size: 11px;
+            color: #888;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #e0ddd6;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 12px 0;
+        }
+
+        .schedule-table th {
+            text-align: left;
+            background: #f9f9f6;
+            color: #555;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 8px 10px;
+            border-top: 1px solid #e0ddd6;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .schedule-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eceae4;
+            color: #2c2c2c;
+            vertical-align: top;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .ke-row-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .ke-delta {
+                text-align: left;
+                min-width: auto;
+            }
+
+            .ke-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Daily Report — December 22, 2026</h1>
+        <p class="meta"><span>Client:</span> ReallyCheapFloors.com &nbsp;·&nbsp; <span>Author:</span> Patrick Dinehart
+        </p>
+
+        <div class="summary">
+            <strong>Deliverables completed today:</strong>
+            <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li><strong>Blogs Updated:</strong> <strong>15 blog posts</strong> updated and verified (including two retailer comparison articles), with <strong>5 remaining posts</strong> queued next.</li>
+                <li><strong>Social Media Promotion:</strong> Paused <strong>3</strong> Solid Hardwood retargeting ads that were pointing to broken/redirecting product pages.</li>
+                <li><strong>Facebook Ads:</strong> High-intent leads more than doubled (<strong>8 vs. 3</strong>), driven by sample requests, a shipping quote, and 60s+ phone calls.</li>
+                <li><strong>Google Ads:</strong> Blocked irrelevant search terms and low-quality placements, focused key campaigns on core Google Search and YouTube, and confirmed clean early retargeting momentum.</li>
+                <li><strong>Shop Page Update:</strong> Updated the <strong>Dark Wood Floors</strong>, <strong>Light Wood Floors</strong>, <strong>Red Oak</strong>, and <strong>Wide Plank Floors</strong> shop pages.</li>
+                <li><strong>Website Updates &amp; Maintenance:</strong> Added verified contacts to the Kit email list — <strong>0</strong> from the <strong>Shipping Quote</strong> form and <strong>3</strong> from the <strong>Sample Request</strong> form (<strong>3</strong> follow-up enrollments).</li>
+                <!-- Add summary items here -->
+            </ul>
+        </div>
+
+        <!-- AI REQUIREMENT: For every large report image (e.g., inventory reports, full-page screenshots, or high-resolution tables/charts like rcf-inventory-by-category-top5-*.png), ALWAYS add a centered "Click to View Full Image" button (<a href="..." target="_blank" class="btn-large">Click to View Full Image</a>) directly above the image so the user can enlarge and read it in a new tab. -->
+
+        <!-- 1. BLOGS UPDATED -->
+        <h2>1. Blogs Updated</h2>
+        <div class="card">
+            <span class="badge blog">Blog</span>
+            <ul class="card-list">
+                <li><strong>15 blog posts updated &amp; verified</strong> (including the two retailer comparison articles).</li>
+                <li><strong>5 remaining posts queued next:</strong> Red Oak cost guide, Red Oak color guide, oak aging guide, modern Red Oak guide, and the Cabin grade article.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 2. INVENTORY -->
+        <h2>2. Inventory</h2>
+        <div class="card">
+            <span class="badge inventory">Inventory</span>
+            <!-- Add inventory report / updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 3. SOCIAL MEDIA PROMOTION -->
+        <h2>3. Social Media Promotion</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <ul class="card-list">
+                <li><strong>Paused 3 Solid Hardwood Retargeting Ads with Broken Product Links:</strong> Identified and paused 3 active ads in <em>Solid Hardwood Retargeting Only</em> whose product URLs were redirecting to the homepage:
+                    <ul style="margin-top: 6px; margin-bottom: 4px;">
+                        <li>Oak Lakes Red Oak Natural 4&quot; Cabin ($2.99) — <strong>Paused</strong></li>
+                        <li>Antique S Mystic 3.25&quot; Builder ($1.99) — <strong>Paused</strong></li>
+                        <li>Winchester Mystic 2.25&quot; Cabin ($1.99) — <strong>Paused</strong></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 4. YOUTUBE SHORTS -->
+        <h2>4. YouTube Shorts</h2>
+        <div class="card">
+            <span class="badge shorts">Shorts</span>
+            <!-- Add YouTube Shorts updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 5. DEVELOPER TASKS -->
+        <h2>5. Developer Tasks</h2>
+        <div class="card">
+            <span class="badge dev">Developer</span>
+            <!-- Add developer tasks here -->
+        </div>
+
+        <hr>
+
+        <!-- 6. FACEBOOK ADS -->
+        <!-- AI REQUIREMENT: Include lead form collection stats (aggregate only, no customer PII) when requested, and keep any campaign updates high-level and manager-friendly. -->
+        <h2>6. Facebook Ads</h2>
+        <div class="card">
+            <span class="badge ads">Facebook Ads</span>
+            <ul class="card-list">
+                <li><strong>High-Intent Leads More Than Doubled (8 vs. 3):</strong> Strong bottom-of-funnel conversion lift driven by <strong>3 Sample Requests + 1 Shipping Quote</strong> (<em>New Sales Campaign</em>), <strong>2 Sample Requests</strong> (<em>Retarget Waterproof LVP</em>), and <strong>2 full 60s+ phone calls</strong> (<em>Cold — 150mi Delivery Radius — Calls</em>).</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 7. KEY EVENTS -->
+        <!-- AI REQUIREMENT: Visualize GA4 Key Events in the self-contained HTML comparison chart (.ke-chart) showing counts, raw change, and percentage change vs. the comparison day. -->
+        <h2>7. Key Events</h2>
+        <div class="card">
+            <span class="badge analytics">Key Events</span>
+            <!-- Add GA4 Key Events HTML chart here -->
+        </div>
+
+        <hr>
+
+        <!-- 8. GOOGLE ADS -->
+        <h2>8. Google Ads</h2>
+        <div class="card">
+            <span class="badge google-ads">Google Ads</span>
+            <ul class="card-list">
+                <li><strong>Refined Search Targeting:</strong> Blocked additional irrelevant queries (uncarried brands, unrelated stores, installation-only, and research searches) while keeping coverage on all products we sell.</li>
+                <li><strong>Focused on Core Google Search:</strong> Adjusted key local and product search campaigns to serve directly on Google Search rather than secondary partner sites.</li>
+                <li><strong>Tightened Ad Placements:</strong> Blocked another batch of low-quality websites and kept video ads focused on YouTube rather than outside embedded video players.</li>
+                <li><strong>Retargeting Momentum:</strong> Confirmed the newly launched retargeting campaign is ramping cleanly with positive early conversion momentum.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 9. SHOP PAGE UPDATE -->
+        <h2>9. Shop Page Update</h2>
+        <div class="card">
+            <span class="badge design">Design</span>
+            <ul class="card-list">
+                <li>Updated the <strong>Dark Wood Floors</strong> shop page.</li>
+                <li>Updated the <strong>Light Wood Floors</strong> shop page.</li>
+                <li>Updated the <strong>Red Oak</strong> shop page.</li>
+                <li>Updated the <strong>Wide Plank Floors</strong> shop page.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 10. WEBSITE UPDATES / MAINTENANCE -->
+        <h2>10. Website Updates &amp; Maintenance</h2>
+        <div class="card">
+            <span class="badge maint">Maintenance</span>
+            <ul class="card-list">
+                <li><strong>Kit Email List — Shipping Quote Form:</strong> <strong>0</strong> new verified contacts added.</li>
+                <li><strong>Kit Email List — Sample Request Form:</strong> <strong>3</strong> new verified contacts added (<strong>3</strong> Sample Requests Follow Up enrollments).</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 11. PADEN'S POSTS -->
+        <h2>11. Paden's Posts</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <!-- <iframe src="..." style="width:100%; height:800px; border:1px solid #e0ddd6; border-radius:6px; margin-top:12px;"></iframe> -->
+        </div>
+
+    </div>
+</body>
+
+</html>
