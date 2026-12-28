@@ -1,0 +1,747 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Report — December 28, 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 32px;
+        }
+
+        .meta span {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .summary {
+            background: #fff;
+            border-left: 4px solid #b5451b;
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 36px;
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 36px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e0ddd6;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 20px 0 8px;
+        }
+
+        p,
+        li {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .badge {
+            display: inline-block;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .badge.blog {
+            background: #b5451b;
+        }
+
+        .badge.video {
+            background: #6a1b9a;
+        }
+
+        .badge.social {
+            background: #2e7d32;
+        }
+
+        .badge.design {
+            background: #00838f;
+        }
+
+        .badge.shorts {
+            background: #ff0000;
+        }
+
+        .badge.maint {
+            background: #1565c0;
+        }
+
+        .badge.ads {
+            background: #1877f2;
+        }
+
+        .badge.youtube {
+            background: #ff0000;
+        }
+
+        .badge.google-ads {
+            background: #4285f4;
+        }
+
+        .badge.seo {
+            background: #e37400;
+        }
+
+        .badge.analytics {
+            background: #c2185b;
+        }
+
+        .badge.dev {
+            background: #6a1b9a;
+        }
+
+        .badge.inventory {
+            background: #37474f;
+        }
+
+        img.report-img {
+            width: 100%;
+            border-radius: 6px;
+            margin: 12px 0;
+            display: block;
+        }
+
+        a {
+            color: #b5451b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 16px 0 4px;
+        }
+
+        .platform-chip {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .platform-chip .check {
+            color: #2e7d32;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .img-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .img-caption {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0ddd6;
+            margin: 32px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-value.highlight {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-value.down {
+            color: #c62828;
+        }
+
+        .stat-card .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .stat-card .stat-delta {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .stat-card .stat-delta.up {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-delta.down {
+            color: #c62828;
+        }
+
+        .stat-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .callout {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #e65100;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .callout.approved {
+            background: #e8f5e9;
+            border-color: #a5d6a7;
+            color: #1b5e20;
+        }
+
+        .view-full-btn {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6B665F;
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 4px;
+            padding: 5px 12px;
+            margin-top: 6px;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .view-full-btn:hover {
+            background: #2c2c2c;
+            color: #fff;
+            border-color: #2c2c2c;
+            text-decoration: none;
+        }
+
+        .btn-large {
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: #b5451b;
+            border-radius: 6px;
+            padding: 14px 28px;
+            margin: 16px 0 4px;
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .btn-large:hover {
+            background: #93360f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .img-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row-3 img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        @media (max-width: 640px) {
+            .img-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .empty-note {
+            color: #888;
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .card-list {
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .ke-chart {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 18px 20px 14px;
+            margin-top: 18px;
+        }
+
+        .ke-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .ke-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .ke-subtitle {
+            font-size: 12px;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .ke-total {
+            text-align: right;
+        }
+
+        .ke-total-num {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.1;
+        }
+
+        .ke-total-delta {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-top: 2px;
+        }
+
+        .ke-total-delta.down {
+            color: #c62828;
+        }
+
+        .ke-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .ke-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ke-swatch {
+            width: 12px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .ke-swatch.curr {
+            background: #4285f4;
+        }
+
+        .ke-swatch.prev {
+            background: #c9c6be;
+        }
+
+        .ke-row {
+            margin-bottom: 14px;
+        }
+
+        .ke-row:last-of-type {
+            margin-bottom: 6px;
+        }
+
+        .ke-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .ke-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c2c2c;
+            word-break: break-word;
+        }
+
+        .ke-values {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .ke-count {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .ke-prev {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .ke-delta {
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 96px;
+            text-align: right;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .ke-delta.up {
+            color: #1b5e20;
+            background: #e8f5e9;
+        }
+
+        .ke-delta.down {
+            color: #b71c1c;
+            background: #ffebee;
+        }
+
+        .ke-delta.new {
+            color: #1565c0;
+            background: #e3f2fd;
+        }
+
+        .ke-delta.flat {
+            color: #555;
+            background: #eceae4;
+        }
+
+        .ke-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .ke-track {
+            width: 100%;
+            height: 10px;
+            background: #eceae4;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ke-track.prev-track {
+            height: 6px;
+            background: transparent;
+        }
+
+        .ke-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .ke-fill.curr {
+            background: #4285f4;
+        }
+
+        .ke-fill.prev {
+            background: #c9c6be;
+        }
+
+        .ke-footnote {
+            font-size: 11px;
+            color: #888;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #e0ddd6;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 12px 0;
+        }
+
+        .schedule-table th {
+            text-align: left;
+            background: #f9f9f6;
+            color: #555;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 8px 10px;
+            border-top: 1px solid #e0ddd6;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .schedule-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eceae4;
+            color: #2c2c2c;
+            vertical-align: top;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .ke-row-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .ke-delta {
+                text-align: left;
+                min-width: auto;
+            }
+
+            .ke-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Daily Report — December 28, 2026</h1>
+        <p class="meta"><span>Client:</span> ReallyCheapFloors.com &nbsp;·&nbsp; <span>Author:</span> Patrick Dinehart
+        </p>
+
+        <div class="summary">
+            <strong>Deliverables completed today:</strong>
+            <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li><strong>Blogs Updated:</strong> Published and verified <strong>13 blog posts</strong> (replacing 21 Dusty Gray links plus updated prices, specs, and comparison tables), and started the 2027 blog refresh with a reusable side-by-side review template.</li>
+                <li><strong>Inventory:</strong> Added the latest Dec 27 inventory report (covering Dec 26–27 weekend snapshots; 109 active SKUs, 362,270 sq ft enabled Murphy, NC inventory).</li>
+                <li><strong>Facebook Ads &amp; Google Ads:</strong> Verified 100% of active campaigns resumed on schedule (Sun, Dec 27 at 8:00 AM ET) and removed all 6 temporary Christmas pause/resume rules.</li>
+                <!-- Add remaining summary items here -->
+            </ul>
+        </div>
+
+        <!-- AI REQUIREMENT: For every large report image (e.g., inventory reports, full-page screenshots, or high-resolution tables/charts like rcf-inventory-by-category-top5-*.png), ALWAYS add a centered "Click to View Full Image" button (<a href="..." target="_blank" class="btn-large">Click to View Full Image</a>) directly above the image so the user can enlarge and read it in a new tab. -->
+
+        <!-- 1. BLOGS UPDATED -->
+        <h2>1. Blogs Updated</h2>
+        <div class="card">
+            <span class="badge blog">Blog</span>
+            <ul class="card-list">
+                <li><strong>13 blog posts published &amp; verified:</strong> Replaced <strong>21 Dusty Gray links</strong> across copy and images and updated all affected prices, specifications, and comparison tables.</li>
+                <li><strong>2027 Blog Refresh Started:</strong> Built a reusable side-by-side review template for updating existing blog articles for 2027 and prepared the first article review draft.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 2. INVENTORY -->
+        <h2>2. Inventory</h2>
+        <div class="card">
+            <span class="badge inventory">Inventory</span>
+            <ul class="card-list">
+                <li><strong>Weekend Inventory Exports (Dec 26 &amp; Dec 27):</strong> Both scheduled 5:30 PM ET Magento 2 exports completed cleanly — <strong>109 active SKUs</strong> totaling <strong>362,270 sq ft</strong> of enabled Murphy, NC inventory (<strong>685.56 sq ft</strong> moved between Dec 23–26; unchanged Dec 26–27).</li>
+            </ul>
+            <div style="text-align: center;">
+                <a href="rcf-inventory-by-category-top5-2026-12-27.png" target="_blank" class="btn-large">Click to View Full Image</a>
+            </div>
+            <img src="rcf-inventory-by-category-top5-2026-12-27.png" alt="Inventory Report — Top 5 by Category (December 27, 2026)" class="report-img">
+        </div>
+
+        <hr>
+
+        <!-- 3. SOCIAL MEDIA PROMOTION -->
+        <h2>3. Social Media Promotion</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <!-- Add social media promotion updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 4. YOUTUBE SHORTS -->
+        <h2>4. YouTube Shorts</h2>
+        <div class="card">
+            <span class="badge shorts">Shorts</span>
+            <!-- Add YouTube Shorts updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 5. DEVELOPER TASKS -->
+        <h2>5. Developer Tasks</h2>
+        <div class="card">
+            <span class="badge dev">Developer</span>
+            <!-- Add developer tasks here -->
+        </div>
+
+        <hr>
+
+        <!-- 6. FACEBOOK ADS -->
+        <!-- AI REQUIREMENT: Include lead form collection stats (aggregate only, no customer PII) when requested, and keep any campaign updates high-level and manager-friendly. -->
+        <h2>6. Facebook Ads</h2>
+        <div class="card">
+            <span class="badge ads">Facebook Ads</span>
+            <ul class="card-list">
+                <li><strong>Post-Holiday Ad Resume Verified:</strong> Confirmed all <strong>6 active ad sets</strong> resumed on schedule (Sun, Dec 27 at 8:00 AM ET) with no historically paused ad sets enabled, and removed both temporary holiday rules.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 7. KEY EVENTS -->
+        <!-- AI REQUIREMENT: Visualize GA4 Key Events in the self-contained HTML comparison chart (.ke-chart) showing counts, raw change, and percentage change vs. the comparison day. -->
+        <h2>7. Key Events</h2>
+        <div class="card">
+            <span class="badge analytics">Key Events</span>
+            <!-- Add GA4 Key Events HTML chart here -->
+        </div>
+
+        <hr>
+
+        <!-- 8. GOOGLE ADS -->
+        <h2>8. Google Ads</h2>
+        <div class="card">
+            <span class="badge google-ads">Google Ads</span>
+            <ul class="card-list">
+                <li><strong>Post-Holiday Ad Resume Verified:</strong> Confirmed all <strong>14 active campaigns</strong> (15 active ad groups + 3 Performance Max asset groups) resumed on schedule (Sun, Dec 27 at 8:00 AM ET) and removed all 4 temporary holiday rules.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 9. SHOP PAGE UPDATE -->
+        <h2>9. Shop Page Update</h2>
+        <div class="card">
+            <span class="badge design">Design</span>
+            <!-- Add shop page updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 10. WEBSITE UPDATES / MAINTENANCE -->
+        <h2>10. Website Updates &amp; Maintenance</h2>
+        <div class="card">
+            <span class="badge maint">Maintenance</span>
+            <!-- Add website updates & maintenance here -->
+        </div>
+
+        <hr>
+
+        <!-- 11. PADEN'S POSTS -->
+        <h2>11. Paden's Posts</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <!-- <iframe src="..." style="width:100%; height:800px; border:1px solid #e0ddd6; border-radius:6px; margin-top:12px;"></iframe> -->
+        </div>
+
+    </div>
+</body>
+
+</html>
