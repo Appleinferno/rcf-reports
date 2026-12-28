@@ -1,0 +1,880 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Report — December 23, 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 32px;
+        }
+
+        .meta span {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .summary {
+            background: #fff;
+            border-left: 4px solid #b5451b;
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 36px;
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 36px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e0ddd6;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 20px 0 8px;
+        }
+
+        p,
+        li {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .badge {
+            display: inline-block;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .badge.blog {
+            background: #b5451b;
+        }
+
+        .badge.video {
+            background: #6a1b9a;
+        }
+
+        .badge.social {
+            background: #2e7d32;
+        }
+
+        .badge.design {
+            background: #00838f;
+        }
+
+        .badge.shorts {
+            background: #ff0000;
+        }
+
+        .badge.maint {
+            background: #1565c0;
+        }
+
+        .badge.ads {
+            background: #1877f2;
+        }
+
+        .badge.youtube {
+            background: #ff0000;
+        }
+
+        .badge.google-ads {
+            background: #4285f4;
+        }
+
+        .badge.seo {
+            background: #e37400;
+        }
+
+        .badge.analytics {
+            background: #c2185b;
+        }
+
+        .badge.dev {
+            background: #6a1b9a;
+        }
+
+        .badge.inventory {
+            background: #37474f;
+        }
+
+        img.report-img {
+            width: 100%;
+            border-radius: 6px;
+            margin: 12px 0;
+            display: block;
+        }
+
+        a {
+            color: #b5451b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 16px 0 4px;
+        }
+
+        .platform-chip {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .platform-chip .check {
+            color: #2e7d32;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .img-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .img-caption {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0ddd6;
+            margin: 32px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-value.highlight {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-value.down {
+            color: #c62828;
+        }
+
+        .stat-card .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .stat-card .stat-delta {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .stat-card .stat-delta.up {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-delta.down {
+            color: #c62828;
+        }
+
+        .stat-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .callout {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #e65100;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .callout.approved {
+            background: #e8f5e9;
+            border-color: #a5d6a7;
+            color: #1b5e20;
+        }
+
+        .view-full-btn {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6B665F;
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 4px;
+            padding: 5px 12px;
+            margin-top: 6px;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .view-full-btn:hover {
+            background: #2c2c2c;
+            color: #fff;
+            border-color: #2c2c2c;
+            text-decoration: none;
+        }
+
+        .btn-large {
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: #b5451b;
+            border-radius: 6px;
+            padding: 14px 28px;
+            margin: 16px 0 4px;
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .btn-large:hover {
+            background: #93360f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .img-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row-3 img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        @media (max-width: 640px) {
+            .img-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .empty-note {
+            color: #888;
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .card-list {
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .ke-chart {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 18px 20px 14px;
+            margin-top: 18px;
+        }
+
+        .ke-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .ke-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .ke-subtitle {
+            font-size: 12px;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .ke-total {
+            text-align: right;
+        }
+
+        .ke-total-num {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.1;
+        }
+
+        .ke-total-delta {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-top: 2px;
+        }
+
+        .ke-total-delta.down {
+            color: #c62828;
+        }
+
+        .ke-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .ke-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ke-swatch {
+            width: 12px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .ke-swatch.curr {
+            background: #4285f4;
+        }
+
+        .ke-swatch.prev {
+            background: #c9c6be;
+        }
+
+        .ke-row {
+            margin-bottom: 14px;
+        }
+
+        .ke-row:last-of-type {
+            margin-bottom: 6px;
+        }
+
+        .ke-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .ke-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c2c2c;
+            word-break: break-word;
+        }
+
+        .ke-values {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .ke-count {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .ke-prev {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .ke-delta {
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 96px;
+            text-align: right;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .ke-delta.up {
+            color: #1b5e20;
+            background: #e8f5e9;
+        }
+
+        .ke-delta.down {
+            color: #b71c1c;
+            background: #ffebee;
+        }
+
+        .ke-delta.new {
+            color: #1565c0;
+            background: #e3f2fd;
+        }
+
+        .ke-delta.flat {
+            color: #555;
+            background: #eceae4;
+        }
+
+        .ke-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .ke-track {
+            width: 100%;
+            height: 10px;
+            background: #eceae4;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ke-track.prev-track {
+            height: 6px;
+            background: transparent;
+        }
+
+        .ke-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .ke-fill.curr {
+            background: #4285f4;
+        }
+
+        .ke-fill.prev {
+            background: #c9c6be;
+        }
+
+        .ke-footnote {
+            font-size: 11px;
+            color: #888;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #e0ddd6;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 12px 0;
+        }
+
+        .schedule-table th {
+            text-align: left;
+            background: #f9f9f6;
+            color: #555;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 8px 10px;
+            border-top: 1px solid #e0ddd6;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .schedule-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eceae4;
+            color: #2c2c2c;
+            vertical-align: top;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .ke-row-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .ke-delta {
+                text-align: left;
+                min-width: auto;
+            }
+
+            .ke-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Daily Report — December 23, 2026</h1>
+        <p class="meta"><span>Client:</span> ReallyCheapFloors.com &nbsp;·&nbsp; <span>Author:</span> Patrick Dinehart
+        </p>
+
+        <div class="summary">
+            <strong>Deliverables completed today:</strong>
+            <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li><strong>Blogs Updated:</strong> Updated and verified all <strong>8 Hickory blog posts</strong> with an early featured product card for <a href="https://www.reallycheapfloors.com/prefinished-solid-5072-american-home-country-hickory-natural/" target="_blank">American Home Country Hickory Natural</a> ($3.49/sq ft).</li>
+                <li><strong>Inventory:</strong> Added the updated Dec 23 top-5-by-category inventory report.</li>
+                <li><strong>Social Media Promotion:</strong> Published and verified the <strong>8-slide Solid Hardwood buyer's guide</strong> across Instagram (swipeable carousel) and Facebook (8-photo gallery).</li>
+                <li><strong>Developer Tasks:</strong> Assigned a Basecamp task to Biraj K. to fix a missing product image on <a href="https://www.reallycheapfloors.com/prod/m/engineered-10729-country-low-gloss-hickory-fawn/" target="_blank">Country Low Gloss Hickory Fawn</a>.</li>
+                <li><strong>Facebook Ads:</strong> Confirmed a <strong>$7,403.50 paid order (before tax)</strong> for <strong>2,050 sq. ft.</strong> converted from a Dec 8 Facebook carousel lead sent to Mark Simmons.</li>
+                <li><strong>Key Events:</strong> Recorded <strong>32 Key Events</strong> for Tue, Dec 22 (↓ -8 / -20.0% vs. Mon, Dec 21), with shipping quotes up to <strong>7</strong> (↑ 16.7%).</li>
+                <li><strong>Google Ads:</strong> Expanded negative keyword coverage account-wide, cleaned up brand-vs.-non-brand traffic routing, and separated hardwood and LVP/vinyl search targeting.</li>
+                <li><strong>Website Updates &amp; Maintenance:</strong> Added verified contacts to the Kit email list (<strong>3</strong> Shipping Quote, <strong>1</strong> Sample Request) and prepared <strong>4 X (Twitter) Ads</strong> creatives for <code>@CheapFloorsUSA</code>.</li>
+                <!-- Add summary items here -->
+            </ul>
+        </div>
+
+        <!-- AI REQUIREMENT: For every large report image (e.g., inventory reports, full-page screenshots, or high-resolution tables/charts like rcf-inventory-by-category-top5-*.png), ALWAYS add a centered "Click to View Full Image" button (<a href="..." target="_blank" class="btn-large">Click to View Full Image</a>) directly above the image so the user can enlarge and read it in a new tab. -->
+
+        <!-- 1. BLOGS UPDATED -->
+        <h2>1. Blogs Updated</h2>
+        <div class="card">
+            <span class="badge blog">Blog</span>
+            <ul class="card-list">
+                <li><strong>All 8 Hickory blog posts updated &amp; verified:</strong> Added an early featured product card for <a href="https://www.reallycheapfloors.com/prefinished-solid-5072-american-home-country-hickory-natural/" target="_blank">American Home Country Hickory Natural</a> (3.25&quot;, 1st Quality, $3.49/sq ft) with a real product photo and direct link to the product page.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 2. INVENTORY -->
+        <h2>2. Inventory</h2>
+        <div class="card">
+            <span class="badge inventory">Inventory</span>
+            <div style="text-align: center;">
+                <a href="rcf-inventory-by-category-top5-2026-12-23.png" target="_blank" class="btn-large">Click to View Full Image</a>
+            </div>
+            <img src="rcf-inventory-by-category-top5-2026-12-23.png" alt="Inventory Report — Top 5 by Category (December 23, 2026)" class="report-img">
+        </div>
+
+        <hr>
+
+        <!-- 3. SOCIAL MEDIA PROMOTION -->
+        <h2>3. Social Media Promotion</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <ul class="card-list">
+                <li><strong>Solid Hardwood 8-Slide Post Published &amp; Verified (Facebook + Instagram):</strong> Published all 8 slides in order with the full caption verified live across both accounts:
+                    <ul style="margin-top: 6px; margin-bottom: 4px;">
+                        <li><strong>Instagram (<code>@reallycheapfloorsnc</code>):</strong> Live as a swipeable 8-slide carousel.</li>
+                        <li><strong>Facebook (<em>ReallyCheapFloors</em>):</strong> Live as an 8-photo gallery post.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 4. YOUTUBE SHORTS -->
+        <h2>4. YouTube Shorts</h2>
+        <div class="card">
+            <span class="badge shorts">Shorts</span>
+            <!-- Add YouTube Shorts updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 5. DEVELOPER TASKS -->
+        <h2>5. Developer Tasks</h2>
+        <div class="card">
+            <span class="badge dev">Developer</span>
+            <ul class="card-list">
+                <li><strong>Image Missing (<a href="https://app.basecamp.com/3821874/buckets/13951072/todos/10634481671" target="_blank">Basecamp — Dec Dev 2026</a>):</strong> Assigned to <strong>Biraj K.</strong> to investigate and get the product image displaying on <a href="https://www.reallycheapfloors.com/prod/m/engineered-10729-country-low-gloss-hickory-fawn/" target="_blank">Country Low Gloss Hickory Fawn</a>.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 6. FACEBOOK ADS -->
+        <!-- AI REQUIREMENT: Include lead form collection stats (aggregate only, no customer PII) when requested, and keep any campaign updates high-level and manager-friendly. -->
+        <h2>6. Facebook Ads</h2>
+        <div class="card">
+            <span class="badge ads">Facebook Ads</span>
+            <div class="callout approved" style="margin-top: 14px;">
+                Confirmed Facebook Lead Conversion — $7,403.50 Paid Order (Before Tax) · 2,050 sq. ft.
+            </div>
+            <ul class="card-list">
+                <li><strong>Facebook Carousel Lead Converted (sent to Mark Simmons):</strong> Matched a Dec 8 Facebook carousel lead form submission to a paid order closed on Dec 21 for <strong>2,050 sq. ft.</strong> totaling <strong>$7,403.50 (before tax)</strong>.</li>
+                <li><strong>Conversion Path:</strong> Facebook carousel lead form (Dec 8) &rarr; <em>Ambient Oak S</em> sample sent &rarr; freight quote requested &rarr; paid order (Dec 21).</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 7. KEY EVENTS -->
+        <!-- AI REQUIREMENT: Visualize GA4 Key Events in the self-contained HTML comparison chart (.ke-chart) showing counts, raw change, and percentage change vs. the comparison day. -->
+        <h2>7. Key Events</h2>
+        <div class="card">
+            <span class="badge analytics">Key Events</span>
+
+            <div class="ke-chart" role="region" aria-label="Key events by Event name chart — Tuesday December 22 vs Monday December 21, 2026">
+                <div class="ke-header">
+                    <div>
+                        <p class="ke-title">Key Events by Event Name</p>
+                        <p class="ke-subtitle">Yesterday (Tue, Dec 22, 2026) compared to prior day (Mon, Dec 21, 2026)</p>
+                    </div>
+                    <div class="ke-total">
+                        <div class="ke-total-num">32</div>
+                        <div class="ke-total-delta down">↓ -8 (-20.0%) vs. 40 prior day</div>
+                    </div>
+                </div>
+
+                <div class="ke-legend">
+                    <span class="ke-legend-item"><span class="ke-swatch curr"></span>Tue, Dec 22, 2026</span>
+                    <span class="ke-legend-item"><span class="ke-swatch prev"></span>Mon, Dec 21, 2026</span>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">phone_number_click</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 22</span>
+                            <span class="ke-count">18</span>
+                            <span class="ke-delta down">↓ -4 (-18.2%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 81.8%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">shipping_quote</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 6</span>
+                            <span class="ke-count">7</span>
+                            <span class="ke-delta up">↑ +1 (+16.7%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 31.8%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 27.3%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">request_a_sample</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 10</span>
+                            <span class="ke-count">4</span>
+                            <span class="ke-delta down">↓ -6 (-60.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 18.2%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 45.5%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">call_to_order_button_click</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 2</span>
+                            <span class="ke-count">1</span>
+                            <span class="ke-delta down">↓ -1 (-50.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 4.5%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 9.1%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">contact_form_submission</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 0</span>
+                            <span class="ke-count">1</span>
+                            <span class="ke-delta new">New (+1)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 4.5%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 0%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">email_click</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 0</span>
+                            <span class="ke-count">1</span>
+                            <span class="ke-delta new">New (+1)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 4.5%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 0%;"></div></div>
+                    </div>
+                </div>
+
+                <p class="ke-footnote">Source: GA4 (<em>Really Cheap Floor GA4</em>) — Key events by Event name · Tue, Dec 22 vs. Mon, Dec 21, 2026 · 100% of available data.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- 8. GOOGLE ADS -->
+        <h2>8. Google Ads</h2>
+        <div class="card">
+            <span class="badge google-ads">Google Ads</span>
+            <ul class="card-list">
+                <li><strong>Expanded Negative Keyword Coverage:</strong> Applied updated negative keyword lists across active Search and Performance Max campaigns to filter out uncarried products, competitors, and DIY/research queries while keeping discount flooring searches open.</li>
+                <li><strong>Cleaned Up Brand Routing:</strong> Added brand exclusions to non-brand campaigns so ReallyCheapFloors brand searches route cleanly to the dedicated brand campaign without internal overlap.</li>
+                <li><strong>Separated Hardwood &amp; Vinyl Targeting:</strong> Blocked vinyl/LVP and laminate searches across hardwood-only and nationwide brand campaigns so ad spend stays matched to the right product categories.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 9. SHOP PAGE UPDATE -->
+        <h2>9. Shop Page Update</h2>
+        <div class="card">
+            <span class="badge design">Design</span>
+            <!-- Add shop page updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 10. WEBSITE UPDATES / MAINTENANCE -->
+        <h2>10. Website Updates &amp; Maintenance</h2>
+        <div class="card">
+            <span class="badge maint">Maintenance</span>
+            <ul class="card-list">
+                <li><strong>Kit Email List — Shipping Quote Form:</strong> <strong>3</strong> new verified contacts added.</li>
+                <li><strong>Kit Email List — Sample Request Form:</strong> <strong>1</strong> new verified contact added (<strong>1</strong> Sample Requests Follow Up enrollment).</li>
+                <li><strong>X (Twitter) Ads Setup (<code>@CheapFloorsUSA</code>):</strong> Selected and prepared <strong>4 ad creatives</strong> promoting mill closeouts, free samples, Murphy NC warehouse pickup / freight delivery, and <em>Peachtree Classic</em> Dusty Gray Vinyl Plank ($1.49/sq ft).</li>
+            </ul>
+            <div style="text-align: center;">
+                <a href="x-ads-creatives-2026-12-23.jpg" target="_blank" class="btn-large">Click to View Full Image</a>
+            </div>
+            <img src="x-ads-creatives-2026-12-23.jpg" alt="X (Twitter) Ads — 4 Selected Ad Creatives for ReallyCheapFloors (@CheapFloorsUSA)" class="report-img" style="border: 1px solid #e0ddd6;">
+        </div>
+
+        <hr>
+
+        <!-- 11. PADEN'S POSTS -->
+        <h2>11. Paden's Posts</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <iframe src="https://docs.google.com/document/d/e/2PACX-1vQltV6k73mxbDao_mBxyxey2W7BlWXhAr-osvqcU0FxyRJ8cRhhVJ1CsfdLvmDj2u0rL-Daxtr9Kjv6/pub?embedded=true" style="width:100%; height:800px; border:1px solid #e0ddd6; border-radius:6px; margin-top:12px;"></iframe>
+        </div>
+
+    </div>
+</body>
+
+</html>

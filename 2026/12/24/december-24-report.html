@@ -1,0 +1,882 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Report — December 24, 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #f5f5f0;
+            color: #2c2c2c;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #1a1a1a;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 32px;
+        }
+
+        .meta span {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .summary {
+            background: #fff;
+            border-left: 4px solid #b5451b;
+            padding: 16px 20px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 36px;
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 36px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #e0ddd6;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 20px 0 8px;
+        }
+
+        p,
+        li {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+
+        .badge {
+            display: inline-block;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 3px;
+            letter-spacing: 0.5px;
+            margin-right: 6px;
+        }
+
+        .badge.blog {
+            background: #b5451b;
+        }
+
+        .badge.video {
+            background: #6a1b9a;
+        }
+
+        .badge.social {
+            background: #2e7d32;
+        }
+
+        .badge.design {
+            background: #00838f;
+        }
+
+        .badge.shorts {
+            background: #ff0000;
+        }
+
+        .badge.maint {
+            background: #1565c0;
+        }
+
+        .badge.ads {
+            background: #1877f2;
+        }
+
+        .badge.youtube {
+            background: #ff0000;
+        }
+
+        .badge.google-ads {
+            background: #4285f4;
+        }
+
+        .badge.seo {
+            background: #e37400;
+        }
+
+        .badge.analytics {
+            background: #c2185b;
+        }
+
+        .badge.dev {
+            background: #6a1b9a;
+        }
+
+        .badge.inventory {
+            background: #37474f;
+        }
+
+        img.report-img {
+            width: 100%;
+            border-radius: 6px;
+            margin: 12px 0;
+            display: block;
+        }
+
+        a {
+            color: #b5451b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 16px 0 4px;
+        }
+
+        .platform-chip {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .platform-chip .check {
+            color: #2e7d32;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        .img-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .img-caption {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e0ddd6;
+            margin: 32px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .stat-card {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.2;
+        }
+
+        .stat-card .stat-value.highlight {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-value.down {
+            color: #c62828;
+        }
+
+        .stat-card .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .stat-card .stat-delta {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .stat-card .stat-delta.up {
+            color: #2e7d32;
+        }
+
+        .stat-card .stat-delta.down {
+            color: #c62828;
+        }
+
+        .stat-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .callout {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #e65100;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .callout.approved {
+            background: #e8f5e9;
+            border-color: #a5d6a7;
+            color: #1b5e20;
+        }
+
+        .view-full-btn {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6B665F;
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 4px;
+            padding: 5px 12px;
+            margin-top: 6px;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+        .view-full-btn:hover {
+            background: #2c2c2c;
+            color: #fff;
+            border-color: #2c2c2c;
+            text-decoration: none;
+        }
+
+        .btn-large {
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: #b5451b;
+            border-radius: 6px;
+            padding: 14px 28px;
+            margin: 16px 0 4px;
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .btn-large:hover {
+            background: #93360f;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .img-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .img-row-3 img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+        }
+
+        @media (max-width: 640px) {
+            .img-row-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .empty-note {
+            color: #888;
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .card-list {
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .ke-chart {
+            background: #f9f9f6;
+            border: 1px solid #e0ddd6;
+            border-radius: 8px;
+            padding: 18px 20px 14px;
+            margin-top: 18px;
+        }
+
+        .ke-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .ke-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0;
+        }
+
+        .ke-subtitle {
+            font-size: 12px;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .ke-total {
+            text-align: right;
+        }
+
+        .ke-total-num {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1.1;
+        }
+
+        .ke-total-delta {
+            font-size: 12px;
+            font-weight: 700;
+            color: #2e7d32;
+            margin-top: 2px;
+        }
+
+        .ke-total-delta.down {
+            color: #c62828;
+        }
+
+        .ke-legend {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 14px;
+        }
+
+        .ke-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ke-swatch {
+            width: 12px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .ke-swatch.curr {
+            background: #4285f4;
+        }
+
+        .ke-swatch.prev {
+            background: #c9c6be;
+        }
+
+        .ke-row {
+            margin-bottom: 14px;
+        }
+
+        .ke-row:last-of-type {
+            margin-bottom: 6px;
+        }
+
+        .ke-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .ke-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c2c2c;
+            word-break: break-word;
+        }
+
+        .ke-values {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .ke-count {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a1a;
+            min-width: 24px;
+            text-align: right;
+        }
+
+        .ke-prev {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .ke-delta {
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 96px;
+            text-align: right;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .ke-delta.up {
+            color: #1b5e20;
+            background: #e8f5e9;
+        }
+
+        .ke-delta.down {
+            color: #b71c1c;
+            background: #ffebee;
+        }
+
+        .ke-delta.new {
+            color: #1565c0;
+            background: #e3f2fd;
+        }
+
+        .ke-delta.flat {
+            color: #555;
+            background: #eceae4;
+        }
+
+        .ke-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .ke-track {
+            width: 100%;
+            height: 10px;
+            background: #eceae4;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .ke-track.prev-track {
+            height: 6px;
+            background: transparent;
+        }
+
+        .ke-fill {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        .ke-fill.curr {
+            background: #4285f4;
+        }
+
+        .ke-fill.prev {
+            background: #c9c6be;
+        }
+
+        .ke-footnote {
+            font-size: 11px;
+            color: #888;
+            margin-top: 12px;
+            padding-top: 8px;
+            border-top: 1px dashed #e0ddd6;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin: 12px 0;
+        }
+
+        .schedule-table th {
+            text-align: left;
+            background: #f9f9f6;
+            color: #555;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 8px 10px;
+            border-top: 1px solid #e0ddd6;
+            border-bottom: 1px solid #e0ddd6;
+        }
+
+        .schedule-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eceae4;
+            color: #2c2c2c;
+            vertical-align: top;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .ke-row-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .ke-delta {
+                text-align: left;
+                min-width: auto;
+            }
+
+            .ke-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Daily Report — December 24, 2026</h1>
+        <p class="meta"><span>Client:</span> ReallyCheapFloors.com &nbsp;·&nbsp; <span>Author:</span> Patrick Dinehart
+        </p>
+
+        <div class="summary">
+            <strong>Deliverables completed today:</strong>
+            <ul style="margin-top: 8px; margin-bottom: 0;">
+                <li><strong>Blogs Updated:</strong> Updated and verified <strong>3 blog posts</strong> to refresh <a href="https://www.reallycheapfloors.com/engineered-8090-ambient-oak-gunstock-5745/" target="_blank">Ambient Oak Gunstock</a> product cards with live pricing ($2.49/sq ft) and availability (1,440 sq ft).</li>
+                <li><strong>Inventory:</strong> Added the latest top-5-by-category inventory report (Dec 27 post-holiday snapshot).</li>
+                <li><strong>Facebook Ads &amp; Google Ads:</strong> Managed Christmas holiday ad pause/resume schedule — active ad sets, ad groups, and PMax asset groups paused <strong>Wed, Dec 23 at 5:00 PM ET</strong> and resumed <strong>Sun, Dec 27 at 8:00 AM ET</strong> (verified live).</li>
+                <li><strong>Key Events:</strong> Recorded <strong>8 Key Events</strong> on Christmas Eve (Dec 24 vs. 33 on Dec 23, ↓ 75.8%), with call-to-order clicks up to <strong>3</strong> (↑ 200.0%).</li>
+                <li><strong>Shop Page Update:</strong> Updated the <strong>Red Oak</strong> shop page, <strong>Dark Wood Floors</strong> shop page, and <strong>Homepage</strong>.</li>
+                <li><strong>Website Updates &amp; Maintenance:</strong> Added the <strong>Christmas Holiday Hours Banner</strong> to the homepage (Dec 24–28 hours; scheduled to remove Monday, Dec 28).</li>
+                <!-- Add summary items here -->
+            </ul>
+        </div>
+
+        <!-- AI REQUIREMENT: For every large report image (e.g., inventory reports, full-page screenshots, or high-resolution tables/charts like rcf-inventory-by-category-top5-*.png), ALWAYS add a centered "Click to View Full Image" button (<a href="..." target="_blank" class="btn-large">Click to View Full Image</a>) directly above the image so the user can enlarge and read it in a new tab. -->
+
+        <!-- 1. BLOGS UPDATED -->
+        <h2>1. Blogs Updated</h2>
+        <div class="card">
+            <span class="badge blog">Blog</span>
+            <ul class="card-list">
+                <li><strong>3 blog posts updated &amp; verified:</strong> Updated <a href="https://www.reallycheapfloors.com/engineered-8090-ambient-oak-gunstock-5745/" target="_blank">Ambient Oak Gunstock</a> product cards to match live pricing (<strong>$2.49/sq ft</strong>, down from $2.69) and current availability (<strong>1,440 sq ft</strong>), and refreshed the check date.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 2. INVENTORY -->
+        <h2>2. Inventory</h2>
+        <div class="card">
+            <span class="badge inventory">Inventory</span>
+            <div style="text-align: center;">
+                <a href="rcf-inventory-by-category-top5-2026-12-27.png" target="_blank" class="btn-large">Click to View Full Image</a>
+            </div>
+            <img src="rcf-inventory-by-category-top5-2026-12-27.png" alt="Inventory Report — Top 5 by Category (December 27, 2026)" class="report-img">
+        </div>
+
+        <hr>
+
+        <!-- 3. SOCIAL MEDIA PROMOTION -->
+        <h2>3. Social Media Promotion</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <!-- Add social media promotion updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 4. YOUTUBE SHORTS -->
+        <h2>4. YouTube Shorts</h2>
+        <div class="card">
+            <span class="badge shorts">Shorts</span>
+            <!-- Add YouTube Shorts updates here -->
+        </div>
+
+        <hr>
+
+        <!-- 5. DEVELOPER TASKS -->
+        <h2>5. Developer Tasks</h2>
+        <div class="card">
+            <span class="badge dev">Developer</span>
+            <!-- Add developer tasks here -->
+        </div>
+
+        <hr>
+
+        <!-- 6. FACEBOOK ADS -->
+        <!-- AI REQUIREMENT: Include lead form collection stats (aggregate only, no customer PII) when requested, and keep any campaign updates high-level and manager-friendly. -->
+        <h2>6. Facebook Ads</h2>
+        <div class="card">
+            <span class="badge ads">Facebook Ads</span>
+            <ul class="card-list">
+                <li><strong>Christmas Holiday Pause &amp; Resume Schedule:</strong> Automated rules paused all <strong>6 active ad sets</strong> on <strong>Wed, Dec 23 at 5:00 PM ET</strong> (5:00–6:00 PM ET window) and turned them back on <strong>Sun, Dec 27 at 8:00 AM ET</strong> (8:00–9:00 AM ET window) so budget wasn't spent while closed for Christmas.</li>
+                <li><strong>Verified Live:</strong> Confirmed all 6 active ad sets resumed cleanly on Sunday morning with no historically paused ad sets accidentally enabled, and cleared the temporary holiday rules afterward.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 7. KEY EVENTS -->
+        <!-- AI REQUIREMENT: Visualize GA4 Key Events in the self-contained HTML comparison chart (.ke-chart) showing counts, raw change, and percentage change vs. the comparison day. -->
+        <h2>7. Key Events</h2>
+        <div class="card">
+            <span class="badge analytics">Key Events</span>
+
+            <div class="ke-chart" role="region" aria-label="Key events by Event name chart — Thursday December 24 vs Wednesday December 23, 2026">
+                <div class="ke-header">
+                    <div>
+                        <p class="ke-title">Key Events by Event Name</p>
+                        <p class="ke-subtitle">Christmas Eve (Thu, Dec 24, 2026) compared to prior day (Wed, Dec 23, 2026)</p>
+                    </div>
+                    <div class="ke-total">
+                        <div class="ke-total-num">8</div>
+                        <div class="ke-total-delta down">↓ -25 (-75.8%) vs. 33 prior day</div>
+                    </div>
+                </div>
+
+                <div class="ke-legend">
+                    <span class="ke-legend-item"><span class="ke-swatch curr"></span>Thu, Dec 24, 2026</span>
+                    <span class="ke-legend-item"><span class="ke-swatch prev"></span>Wed, Dec 23, 2026</span>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">call_to_order_button_click</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 1</span>
+                            <span class="ke-count">3</span>
+                            <span class="ke-delta up">↑ +2 (+200.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 20.0%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 6.7%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">phone_number_click</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 15</span>
+                            <span class="ke-count">2</span>
+                            <span class="ke-delta down">↓ -13 (-86.7%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 13.3%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 100%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">request_a_sample</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 10</span>
+                            <span class="ke-count">2</span>
+                            <span class="ke-delta down">↓ -8 (-80.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 13.3%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 66.7%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">email_click</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 2</span>
+                            <span class="ke-count">1</span>
+                            <span class="ke-delta down">↓ -1 (-50.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 6.7%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 13.3%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">shipping_quote</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 3</span>
+                            <span class="ke-count">0</span>
+                            <span class="ke-delta down">↓ -3 (-100.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 0%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 20.0%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="ke-row">
+                    <div class="ke-row-top">
+                        <span class="ke-name">contact_form_submission</span>
+                        <span class="ke-values">
+                            <span class="ke-prev">prev: 2</span>
+                            <span class="ke-count">0</span>
+                            <span class="ke-delta down">↓ -2 (-100.0%)</span>
+                        </span>
+                    </div>
+                    <div class="ke-bars">
+                        <div class="ke-track"><div class="ke-fill curr" style="width: 0%;"></div></div>
+                        <div class="ke-track prev-track"><div class="ke-fill prev" style="width: 13.3%;"></div></div>
+                    </div>
+                </div>
+
+                <p class="ke-footnote">Source: GA4 (<em>Really Cheap Floor GA4</em>) — Events: Event name · Thu, Dec 24 vs. Wed, Dec 23, 2026 · 100% of available data.</p>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- 8. GOOGLE ADS -->
+        <h2>8. Google Ads</h2>
+        <div class="card">
+            <span class="badge google-ads">Google Ads</span>
+            <ul class="card-list">
+                <li><strong>Christmas Holiday Pause &amp; Resume Schedule:</strong> Automated rules paused all <strong>15 active ad groups</strong> and <strong>3 Performance Max asset groups</strong> (across 14 active campaigns) on <strong>Wed, Dec 23 at 5:00 PM ET</strong> and re-enabled them on <strong>Sun, Dec 27 at 8:00 AM ET</strong> while keeping campaigns intact and historically paused ad groups off.</li>
+                <li><strong>Verified Live:</strong> Confirmed 100% of active ads resumed cleanly on Sunday morning, and cleared the temporary holiday rules afterward.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 9. SHOP PAGE UPDATE -->
+        <h2>9. Shop Page Update</h2>
+        <div class="card">
+            <span class="badge design">Design</span>
+            <ul class="card-list">
+                <li>Updated the <strong>Red Oak</strong> shop page.</li>
+                <li>Updated the <strong>Dark Wood Floors</strong> shop page.</li>
+                <li>Updated the <strong>Homepage</strong>.</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <!-- 10. WEBSITE UPDATES / MAINTENANCE -->
+        <h2>10. Website Updates &amp; Maintenance</h2>
+        <div class="card">
+            <span class="badge maint">Maintenance</span>
+            <ul class="card-list">
+                <li><strong>Homepage Christmas Holiday Hours Banner Added:</strong> Published the holiday hours notice directly under the homepage hero heading (marked for removal on Monday, Dec 28).</li>
+            </ul>
+            <div role="region" aria-label="Christmas Holiday Hours Preview" style="font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #161d1d; background: linear-gradient(135deg, #1d2727 0%, #111616 100%); color: #ffffff; border-top: 5px solid #f5b800; border-radius: 14px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14); padding: 24px 28px; margin: 16px auto 4px auto; max-width: 760px; box-sizing: border-box;">
+                <p style="margin: 0 0 16px 0; font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; color: #ffffff; text-align: center;">
+                    Christmas Holiday Hours
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <div style="background-color: #242f2f; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; text-align: left;">
+                        <span style="background-color: #bbf7d0; color: #052e16; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase; min-width: 82px; text-align: center; box-sizing: border-box;">Open</span>
+                        <span style="color: #ffffff; font-size: 20px; font-weight: 600; line-height: 1.35;">Christmas Eve (Dec 24): 8:00 AM &ndash; 12:00 PM (Noon)</span>
+                    </div>
+                    <div style="background-color: #242f2f; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; text-align: left;">
+                        <span style="background-color: #fecaca; color: #450a0a; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase; min-width: 82px; text-align: center; box-sizing: border-box;">Closed</span>
+                        <span style="color: #ffffff; font-size: 20px; font-weight: 600; line-height: 1.35;">Christmas Day (Dec 25) &amp; Saturday (Dec 26)</span>
+                    </div>
+                    <div style="background-color: #242f2f; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; text-align: left;">
+                        <span style="background-color: #bbf7d0; color: #052e16; font-size: 14px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.05em; text-transform: uppercase; min-width: 82px; text-align: center; box-sizing: border-box;">Open</span>
+                        <span style="color: #ffffff; font-size: 20px; font-weight: 600; line-height: 1.35;">Monday (Dec 28): Normal Hours, 8:00 AM &ndash; 5:00 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- 11. PADEN'S POSTS -->
+        <h2>11. Paden's Posts</h2>
+        <div class="card">
+            <span class="badge social">Social</span>
+            <p class="empty-note">No Paden's Posts update for December 24 (Christmas Eve).</p>
+        </div>
+
+    </div>
+</body>
+
+</html>
